@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased transition-colors duration-300;
+    font-family: var(--font-sans);
+  }
+
+  .dark body {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/20 shadow-lg shadow-black/5;
+  }
+
+  .dark .glass {
+    @apply bg-zinc-900/40 border-white/10 shadow-black/20;
+  }
+  
+  .glass-dark {
+    @apply bg-black/60 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-3d {
+    box-shadow: 
+      0 1px 2px rgba(0,0,0,0.05),
+      0 4px 8px rgba(0,0,0,0.05),
+      0 8px 16px rgba(0,0,0,0.05),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark .shadow-3d {
+    box-shadow: 
+      0 1px 2px rgba(0,0,0,0.3),
+      0 4px 8px rgba(0,0,0,0.3),
+      0 8px 16px rgba(0,0,0,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .shadow-3d-hover {
+    box-shadow: 
+      0 20px 40px rgba(0,0,0,0.15),
+      0 40px 80px rgba(0,0,0,0.15),
+      0 80px 160px rgba(0,0,0,0.15),
+      0 120px 240px rgba(0,0,0,0.15),
+      inset 0 1px 0 rgba(255,255,255,1);
+  }
+
+  .dark .shadow-3d-hover {
+    box-shadow: 
+      0 20px 40px rgba(0,0,0,0.8),
+      0 40px 80px rgba(0,0,0,0.8),
+      0 80px 160px rgba(0,0,0,0.8),
+      0 120px 240px rgba(0,0,0,0.8),
+      inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .shadow-3d-active {
+    box-shadow: 
+      0 1px 2px rgba(0,0,0,0.05),
+      0 2px 4px rgba(0,0,0,0.05),
+      inset 0 2px 4px rgba(0,0,0,0.1);
+    transform: translateY(1px);
+  }
+
+  .dark .shadow-3d-active {
+    box-shadow: 
+      0 1px 2px rgba(0,0,0,0.3),
+      0 2px 4px rgba(0,0,0,0.3),
+      inset 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .shadow-3d-card {
+    box-shadow: 
+      0 10px 20px rgba(0,0,0,0.02),
+      0 20px 40px rgba(0,0,0,0.02),
+      0 40px 80px rgba(0,0,0,0.02),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
